@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Raza Tax Services | FBR IRIS | Pakistan Tax Filer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a56c4;
+    --blue-dark: #0d3a8e;
+    --blue-light: #2563eb;
+    --blue-pale: #eef3fc;
+    --blue-mid: #dce8fb;
+    --gold: #c8962a;
+    --gold-light: #e8a820;
+    --dark: #0d2055;
+    --text: #1a3a7a;
+    --gray: #3d5a99;
+    --light-gray: #6b82b0;
+    --white: #ffffff;
+    --light: #f5f8ff;
+    --border: #c2d4f0;
+    --shadow: 0 4px 24px rgba(26,86,196,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,86,196,0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    border-bottom: 2px solid var(--blue);
+    box-shadow: 0 2px 20px rgba(26,86,196,0.10);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 42px; height: 42px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .nav-logo-text { color: var(--dark); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+  .nav-logo-text span { color: var(--blue); font-size: 0.75rem; font-weight: 500; display: block; font-family: 'DM Sans', sans-serif; }
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue-light); }
+  .nav-cta { background: var(--blue) !important; color: var(--white) !important; padding: 9px 22px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--blue-dark) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--blue); border-radius: 2px; transition: all 0.3s; }
+  .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--white); padding: 20px 5%; z-index: 999; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--blue); box-shadow: 0 8px 24px rgba(26,86,196,0.12); }
+  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .mobile-menu a:hover { color: var(--blue-light); }
+  .mobile-menu.open { display: flex; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding-top: 70px;
+    background: linear-gradient(135deg, #f0f5ff 0%, #e4edfb 50%, #dce8fb 100%);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--blue) 0, var(--blue) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+  }
+  .hero-glow { position: absolute; top: 5%; right: -80px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(26,86,196,0.15) 0%, transparent 70%); pointer-events: none; }
+  .hero-glow2 { position: absolute; bottom: 5%; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(26,86,196,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-content { position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(26,86,196,0.10); border: 1px solid rgba(26,86,196,0.25); color: var(--blue); padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.4rem); color: var(--dark); font-weight: 900; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 .highlight { color: var(--blue-light); }
+  .hero-desc { color: var(--gray); font-size: 1.05rem; line-height: 1.8; margin-bottom: 36px; max-width: 480px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--blue); color: var(--white); padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,196,0.30); }
+  .btn-outline { background: var(--white); color: var(--blue); padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 2px solid var(--blue); cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline:hover { background: var(--blue); color: var(--white); }
+  .hero-stats { display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; background: var(--white); padding: 14px 20px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--blue); }
+  .hero-stat .label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .hero-card {
+    background: var(--white); border: 2px solid var(--blue); border-radius: 20px;
+    padding: 36px; box-shadow: var(--shadow-lg); animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero-card h3 { color: var(--blue); font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .hero-card-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.9rem; font-weight: 500; }
+  .hero-card-item:last-child { border-bottom: none; }
+  .hero-card-item .icon { width: 34px; height: 34px; background: var(--blue-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; background: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; font-size: 1.7rem; transition: all 0.2s; animation: pulse-wa 2s ease-in-out infinite; }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  @keyframes pulse-wa { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)} 50%{box-shadow:0 4px 40px rgba(37,211,102,0.7)} }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--blue); padding: 16px 5%; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.95); font-size: 0.85rem; font-weight: 600; }
+  .trust-item .dot { width: 8px; height: 8px; background: var(--gold-light); border-radius: 50%; flex-shrink: 0; }
+
+  /* SECTION COMMONS */
+  section { padding: 90px 5%; }
+  .section-label { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; color: var(--blue-light); font-weight: 700; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; color: var(--dark); margin-bottom: 16px; }
+  .section-title .accent { color: var(--blue-light); }
+  .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+  .section-header { margin-bottom: 56px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-sub { margin: 0 auto; }
+
+  /* SERVICES */
+  #services { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 32px 28px; transition: all 0.3s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--blue-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 56px; height: 56px; background: var(--blue-pale); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); margin-bottom: 10px; }
+  .service-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin-bottom: 16px; }
+  .service-tag { display: inline-block; background: var(--blue-pale); color: var(--blue); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+
+  /* HOW IT WORKS */
+  #process { background: var(--white); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .step { text-align: center; background: var(--light); border: 1.5px solid var(--border); border-radius: 16px; padding: 32px 20px; }
+  .step-num { width: 64px; height: 64px; background: var(--blue); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; margin: 0 auto 20px; box-shadow: 0 4px 20px rgba(26,86,196,0.25); }
+  .step h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--dark); margin-bottom: 10px; }
+  .step p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+
+  /* CLIENT FORM */
+  #register { background: var(--light); }
+  .form-container { max-width: 820px; margin: 0 auto; background: var(--white); border-radius: 24px; padding: 48px; border: 2px solid var(--border); box-shadow: var(--shadow-lg); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 6px; }
+  .form-note { color: var(--gray); font-size: 0.88rem; margin-bottom: 32px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+  .form-group label .req { color: var(--blue); }
+  .form-group input, .form-group select, .form-group textarea { padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--light); transition: border-color 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 3px rgba(26,86,196,0.10); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { width: 100%; padding: 16px; background: var(--blue); color: var(--white); border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 10px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .form-submit:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,86,196,0.25); }
+  .form-success { display: none; background: var(--blue-pale); border: 1.5px solid var(--blue); border-radius: 10px; padding: 20px 24px; text-align: center; color: var(--blue); font-weight: 700; margin-top: 20px; }
+
+  /* CLIENT DATA TABLE */
+  #clients { background: var(--dark); padding: 90px 5%; }
+  #clients .section-title { color: var(--white); }
+  #clients .section-sub { color: #8aaad8; }
+  #clients .section-label { color: #93c5fd; }
+  .clients-panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; overflow: hidden; }
+  .clients-panel-header { padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .clients-panel-header h3 { color: var(--white); font-size: 1rem; font-weight: 600; }
+  .search-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 9px 14px; color: var(--white); font-size: 0.88rem; font-family: 'DM Sans', sans-serif; outline: none; width: 220px; }
+  .search-box::placeholder { color: #7a9ec0; }
+  .clients-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: rgba(26,86,196,0.35); color: #93c5fd; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; padding: 14px 18px; text-align: left; font-weight: 700; }
+  td { padding: 14px 18px; font-size: 0.88rem; color: #b8cce8; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  tr:hover td { background: rgba(26,86,196,0.08); }
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+  .status-pending { background: rgba(200,150,42,0.2); color: #fbbf24; }
+  .status-filed { background: rgba(26,86,196,0.3); color: #93c5fd; }
+  .status-review { background: rgba(139,92,246,0.2); color: #c4b5fd; }
+  .btn-sm { padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-edit { background: rgba(26,86,196,0.25); color: #93c5fd; }
+  .btn-delete { background: rgba(220,38,38,0.15); color: #f87171; margin-left: 6px; }
+  .btn-edit:hover { background: rgba(26,86,196,0.45); }
+  .btn-delete:hover { background: rgba(220,38,38,0.3); }
+  .no-data { text-align: center; padding: 40px; color: #7a9ec0; font-size: 0.9rem; }
+  .export-btn { background: var(--blue); color: var(--white); padding: 8px 18px; border-radius: 7px; font-size: 0.83rem; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; }
+  .export-btn:hover { background: var(--blue-dark); }
+  .clients-count { background: rgba(26,86,196,0.35); color: #93c5fd; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+
+  /* CONTACT */
+  #contact { background: var(--blue-pale); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 16px; }
+  .contact-info p { color: var(--gray); line-height: 1.8; margin-bottom: 28px; }
+  .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .contact-item .ci-icon { width: 50px; height: 50px; background: var(--blue); color: var(--white); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-item .ci-text strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue-light); margin-bottom: 2px; }
+  .contact-item .ci-text span { color: var(--dark); font-weight: 700; font-size: 1rem; }
+  .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: var(--white); padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 10px; transition: all 0.2s; }
+  .wa-btn:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+  .faq-item { background: var(--white); border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+  .faq-q { padding: 18px 22px; font-weight: 700; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+  .faq-q:hover { color: var(--blue-light); }
+  .faq-a { padding: 0 22px; color: var(--gray); font-size: 0.88rem; line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.3s, padding 0.3s; }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+  .faq-arrow { transition: transform 0.3s; color: var(--blue); }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .testi-card { background: var(--light); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; }
+  .testi-stars { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 12px; }
+  .testi-text { color: var(--gray); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; }
+  .testi-name { font-weight: 700; color: var(--dark); font-size: 0.9rem; }
+  .testi-loc { color: var(--light-gray); font-size: 0.78rem; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 50px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 10px; }
+  .footer-brand p { color: #7a9ec0; font-size: 0.88rem; line-height: 1.8; }
+  .footer-col h4 { color: #93c5fd; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: #7a9ec0; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: #93c5fd; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .footer-bottom p { color: #7a9ec0; font-size: 0.82rem; }
+  .footer-bottom .fbr-badge { display: flex; align-items: center; gap: 8px; background: rgba(26,86,196,0.3); border: 1px solid rgba(26,86,196,0.5); color: #93c5fd; padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(13,32,85,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 20px; padding: 36px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; border: 2px solid var(--border); }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: var(--light); border: 1px solid var(--border); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; color: var(--gray); }
+  .modal-close:hover { background: var(--border); }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--dark); margin-bottom: 20px; }
+  .modal .form-grid { gap: 14px; }
+  .modal .form-group input, .modal .form-group select { padding: 10px 14px; font-size: 0.88rem; }
+  .modal .form-submit { padding: 13px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 100px; right: 28px; z-index: 3000; background: var(--blue); color: var(--white); padding: 14px 22px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; box-shadow: var(--shadow-lg); transform: translateY(20px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-card { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+  }
+  @media(max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 10px; }
+    section { padding: 60px 5%; }
+  }
+  @media(max-width: 500px) {
+    .form-container { padding: 28px 20px; }
+    .modal { padding: 24px 18px; }
+    .trust-bar { gap: 16px; }
+  }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<a class="whatsapp-float" href="https://wa.me/923001757037" target="_blank" title="Chat on WhatsApp">💬</a>
+<div class="toast" id="toast">✅ Done!</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-icon">📋</div>
+    <div class="nav-logo-text">Ali Raza Tax Services<span>FBR IRIS | Pakistan Tax Filer</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">🏠 Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#register">Apply</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#clients">Client Data</a></li>
+    <li><a href="https://wa.me/923001757037" class="nav-cta" target="_blank">📞 WhatsApp</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">🏠 Home</a>
+  <a href="#services" onclick="toggleMenu()">📋 Services</a>
+  <a href="#process" onclick="toggleMenu()">⚙️ How It Works</a>
+  <a href="#testimonials" onclick="toggleMenu()">⭐ Reviews</a>
+  <a href="#register" onclick="toggleMenu()">📝 Apply Now</a>
+  <a href="#contact" onclick="toggleMenu()">📞 Contact</a>
+  <a href="#clients" onclick="toggleMenu()">👥 Client Data</a>
+  <a href="https://wa.me/923001757037" target="_blank">💬 WhatsApp Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">🇵🇰 Authorized FBR IRIS Tax Consultant</div>
+      <h1>File Your Tax Return<br>with <span class="highlight">Confidence</span><br>& Ease</h1>
+      <p class="hero-desc">Professional tax filing services for Pakistani Residents & Non-Residents. Quick, affordable, and 100% compliant with FBR IRIS. Become a Filer today!</p>
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">📝 Apply Now — Free Consultation</a>
+        <a href="https://wa.me/923001757037" class="btn-outline" target="_blank">💬 WhatsApp Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">500+</div><div class="label">Returns Filed</div></div>
+        <div class="hero-stat"><div class="num">5★</div><div class="label">Rating</div></div>
+        <div class="hero-stat"><div class="num">24hr</div><div class="label">Quick Filing</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="label">Compliant</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📋 What We Need From You</h3>
+      <div class="hero-card-item"><div class="icon">🪪</div><span>National ID Card (CNIC) — Required</span></div>
+      <div class="hero-card-item"><div class="icon">📱</div><span>Mobile Number (same as CNIC registered)</span></div>
+      <div class="hero-card-item"><div class="icon">📧</div><span>Email Address — Required</span></div>
+      <div class="hero-card-item"><div class="icon">💰</div><span>Income / Salary Details</span></div>
+      <div class="hero-card-item"><div class="icon">🏦</div><span>Bank Account / Asset Info (if any)</span></div>
+      <div class="hero-card-item"><div class="icon">⚡</div><span>We File on FBR IRIS Portal for You!</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="dot"></span>✅ FBR IRIS Registered</div>
+  <div class="trust-item"><span class="dot"></span>🇵🇰 Residents & Non-Residents</div>
+  <div class="trust-item"><span class="dot"></span>⚡ Same Day Filing Available</div>
+  <div class="trust-item"><span class="dot"></span>🔒 100% Secure & Confidential</div>
+  <div class="trust-item"><span class="dot"></span>📞 03001757037</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Complete <span class="accent">Tax Solutions</span><br>for Every Pakistani</h2>
+    <p class="section-sub">From simple salaried returns to complex business filings — we handle it all on FBR IRIS for you.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up"><div class="service-icon">💼</div><h3>Income Tax Return Filing</h3><p>Complete income tax return filing on FBR IRIS for salaried employees, businessmen, and professionals. Become an Active Filer!</p><span class="service-tag">Most Popular</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🌍</div><h3>Non-Resident Pakistani Filing</h3><p>Overseas Pakistanis living abroad can file their Pakistan tax return. We handle remote filing with full FBR compliance.</p><span class="service-tag">Overseas</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🆔</div><h3>NTN Registration</h3><p>Get your National Tax Number (NTN) registered on FBR. Required for first-time filers. Quick processing.</p><span class="service-tag">First-Time Filers</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🏢</div><h3>Business Tax Return</h3><p>Tax filing for sole proprietors, partnerships, and small businesses. Sales tax registration and returns included.</p><span class="service-tag">Business</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🏠</div><h3>Property & Rental Income</h3><p>Declare property, rental income, and capital gains properly on FBR. Avoid notices and penalties with proper filing.</p><span class="service-tag">Property</span></div>
+    <div class="service-card fade-up"><div class="service-icon">📊</div><h3>Wealth Statement Filing</h3><p>Complete wealth statement (assets & liabilities) declaration alongside your income tax return as required by FBR.</p><span class="service-tag">Compliance</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🔄</div><h3>Tax Year Correction / Revision</h3><p>Previously filed wrong returns? We revise and correct your FBR submissions to fix errors and update information.</p><span class="service-tag">Revision</span></div>
+    <div class="service-card fade-up"><div class="service-icon">📋</div><h3>Filer Status Verification</h3><p>Check and confirm your Active Taxpayer List (ATL) status on FBR. Avoid higher withholding tax rates as a non-filer.</p><span class="service-tag">Verification</span></div>
+    <div class="service-card fade-up"><div class="service-icon">🛡️</div><h3>FBR Notice Response</h3><p>Received a notice from FBR? We prepare proper responses and documentation to resolve your tax matters professionally.</p><span class="service-tag">Support</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="process">
+  <div class="section-header centered">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How We <span class="accent">File Your Return</span></h2>
+    <p class="section-sub">Getting your tax return filed is as easy as 4 simple steps. No office visit required!</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-up"><div class="step-num">1</div><h3>Share Documents</h3><p>Send your CNIC, registered mobile, email, and income details via WhatsApp or our online form.</p></div>
+    <div class="step fade-up"><div class="step-num">2</div><h3>We Prepare Return</h3><p>Our expert prepares your complete tax return on FBR IRIS portal accurately within hours.</p></div>
+    <div class="step fade-up"><div class="step-num">3</div><h3>Review & Confirm</h3><p>We share a summary for your review. You confirm the details before final submission.</p></div>
+    <div class="step fade-up"><div class="step-num">4</div><h3>Filed & Verified ✅</h3><p>Return is submitted on FBR. You receive acknowledgment and your Filer status is activated!</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header centered">
+    <div class="section-label">Client Reviews</div>
+    <h2 class="section-title">What Our <span class="accent">Clients Say</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up"><div class="testi-stars">★★★★★</div><p class="testi-text">"Ali Raza filed my tax return within the same day. Very professional and affordable. Highly recommend to everyone!"</p><div class="testi-author"><div class="testi-avatar">MK</div><div><div class="testi-name">Muhammad Kamran</div><div class="testi-loc">Lahore, Punjab</div></div></div></div>
+    <div class="testi-card fade-up"><div class="testi-stars">★★★★★</div><p class="testi-text">"I'm an overseas Pakistani in UAE. Ali Raza helped me file my Pakistan tax return remotely. Excellent service!"</p><div class="testi-author"><div class="testi-avatar">SA</div><div><div class="testi-name">Sana Ahmad</div><div class="testi-loc">Dubai, UAE (Non-Resident)</div></div></div></div>
+    <div class="testi-card fade-up"><div class="testi-stars">★★★★★</div><p class="testi-text">"Very honest and transparent. Explained everything clearly and got my NTN registered within hours. 100% recommended!"</p><div class="testi-author"><div class="testi-avatar">AR</div><div><div class="testi-name">Asif Rehman</div><div class="testi-loc">Faisalabad, Punjab</div></div></div></div>
+  </div>
+</section>
+
+<!-- CLIENT REGISTRATION FORM -->
+<section id="register">
+  <div class="section-header centered">
+    <div class="section-label">Apply Now</div>
+    <h2 class="section-title">Register as a <span class="accent">New Client</span></h2>
+    <p class="section-sub">Fill the form below. Your data is saved securely and our team will contact you within 24 hours.</p>
+  </div>
+  <div class="form-container">
+    <h3 class="form-title">📝 Client Registration Form</h3>
+    <p class="form-note">🔒 Your information is 100% confidential and securely stored.</p>
+    <form id="clientForm" onsubmit="saveClient(event)">
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" id="f_name" placeholder="Muhammad Ali" required></div>
+        <div class="form-group"><label>Father's Name <span class="req">*</span></label><input type="text" id="f_father" placeholder="Muhammad Raza" required></div>
+        <div class="form-group"><label>CNIC Number <span class="req">*</span></label><input type="text" id="f_cnic" placeholder="XXXXX-XXXXXXX-X" maxlength="15" required></div>
+        <div class="form-group"><label>Mobile (CNIC Registered) <span class="req">*</span></label><input type="tel" id="f_mobile" placeholder="03XX-XXXXXXX" required></div>
+        <div class="form-group full"><label>Email Address <span class="req">*</span></label><input type="email" id="f_email" placeholder="your@email.com" required></div>
+        <div class="form-group"><label>Resident Status <span class="req">*</span></label><select id="f_status" required><option value="">Select Status</option><option value="Resident">Pakistani Resident</option><option value="Non-Resident">Non-Resident (Overseas)</option></select></div>
+        <div class="form-group"><label>Service Required <span class="req">*</span></label><select id="f_service" required><option value="">Select Service</option><option>Income Tax Return Filing</option><option>NTN Registration</option><option>Business Tax Return</option><option>Wealth Statement Filing</option><option>Property / Rental Income</option><option>Non-Resident Filing</option><option>Tax Return Revision</option><option>FBR Notice Response</option><option>Filer Status Verification</option><option>Other</option></select></div>
+        <div class="form-group"><label>Tax Year</label><select id="f_year"><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>Multiple Years</option></select></div>
+        <div class="form-group"><label>Income Source</label><select id="f_income"><option value="">Select</option><option>Salaried Employee</option><option>Business / Self-Employed</option><option>Rental Income</option><option>Overseas Remittance</option><option>No Income (Zero Return)</option><option>Multiple Sources</option></select></div>
+        <div class="form-group full"><label>City / Country (if overseas)</label><input type="text" id="f_city" placeholder="Faisalabad / Dubai / UK..."></div>
+        <div class="form-group full"><label>Additional Notes / Message</label><textarea id="f_notes" placeholder="Any specific requirements or details about your tax situation..."></textarea></div>
+      </div>
+      <button type="submit" class="form-submit">📨 Submit Application — We'll Contact You Soon</button>
+    </form>
+    <div class="form-success" id="formSuccess">✅ Your application has been submitted successfully! Ali Raza Tax Services will contact you within 24 hours.<br><strong>WhatsApp: 03001757037</strong></div>
+  </div>
+</section>
+
+<!-- CLIENT DATA -->
+<section id="clients">
+  <div class="section-header">
+    <div class="section-label">Admin Panel</div>
+    <h2 class="section-title">Client <span style="color:#93c5fd">Records</span></h2>
+    <p class="section-sub">All submitted client applications are saved here for easy access and management.</p>
+  </div>
+  <div class="clients-panel">
+    <div class="clients-panel-header">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><h3>📊 Client Database</h3><span class="clients-count" id="clientCount">0 Clients</span></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search name or CNIC..." oninput="filterClients()">
+        <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+        <button class="export-btn" style="background:rgba(26,86,196,0.4);color:#93c5fd;" onclick="openAddModal()">➕ Add Client</button>
+      </div>
+    </div>
+    <div class="clients-table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>CNIC</th><th>Mobile</th><th>Email</th><th>Status</th><th>Service</th><th>Year</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody id="clientTableBody"><tr><td colspan="10" class="no-data">📂 No clients yet. Submit the form above to add clients.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header"><div class="section-label">Get In Touch</div><h2 class="section-title">Contact <span class="accent">Ali Raza</span></h2></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Get Your Taxes Sorted Today</h3>
+      <p>Whether you're a first-time filer or need help with complex tax matters — we're here to help. Contact us now for a free consultation!</p>
+      <div class="contact-item"><div class="ci-icon">📱</div><div class="ci-text"><strong>WhatsApp / Call</strong><span>0300-1757037</span></div></div>
+      <div class="contact-item"><div class="ci-icon">🌐</div><div class="ci-text"><strong>FBR IRIS Portal</strong><span>iris.fbr.gov.pk</span></div></div>
+      <div class="contact-item"><div class="ci-icon">🕐</div><div class="ci-text"><strong>Working Hours</strong><span>Mon–Sat: 9 AM – 9 PM</span></div></div>
+      <div class="contact-item"><div class="ci-icon">📍</div><div class="ci-text"><strong>Location</strong><span>Pakistan (Remote Services Available)</span></div></div>
+      <a class="wa-btn" href="https://wa.me/923001757037?text=Hello%20Ali%20Raza,%20I%20need%20help%20with%20my%20tax%20return." target="_blank">💬 WhatsApp Now — 03001757037</a>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dark);margin-bottom:20px;">❓ Frequently Asked Questions</h3>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Who needs to file a tax return in Pakistan? <span class="faq-arrow">▼</span></div><div class="faq-a">Anyone whose income exceeds the taxable limit, who owns property, a vehicle, or has a bank balance above Rs. 500,000 must file. Filers also get lower withholding tax rates.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What documents are required? <span class="faq-arrow">▼</span></div><div class="faq-a">Your CNIC, the mobile number registered with your CNIC, a valid email address, and your income/salary details. Property or business owners may need additional documents.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can overseas Pakistanis file from abroad? <span class="faq-arrow">▼</span></div><div class="faq-a">Yes! We specialize in non-resident Pakistani tax filing. Everything is done remotely — just share documents via WhatsApp. No need to visit Pakistan.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does filing take? <span class="faq-arrow">▼</span></div><div class="faq-a">Simple returns are filed within 24 hours of receiving complete documents. Same-day filing is available for urgent cases at no extra charge.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the benefit of becoming an Active Filer? <span class="faq-arrow">▼</span></div><div class="faq-a">Filers pay significantly lower withholding taxes on bank transactions, property deals, vehicle purchases, and more. You also avoid FBR notices and penalties.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>📋 Ali Raza Tax Services</h3><p>Professional FBR IRIS tax filing services for Pakistani Residents and Non-Residents. Trusted, affordable, and 100% compliant.</p><br><a class="wa-btn" href="https://wa.me/923001757037" target="_blank" style="display:inline-flex;font-size:0.88rem;padding:10px 18px;">💬 03001757037</a></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">Income Tax Return</a></li><li><a href="#services">NTN Registration</a></li><li><a href="#services">Business Filing</a></li><li><a href="#services">Non-Resident Filing</a></li><li><a href="#services">Wealth Statement</a></li><li><a href="#services">FBR Notice Response</a></li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#process">How It Works</a></li><li><a href="#register">Apply Now</a></li><li><a href="#clients">Client Panel</a></li><li><a href="https://iris.fbr.gov.pk" target="_blank">FBR IRIS Portal</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 Ali Raza Tax Services | FBR IRIS | Pakistan | WhatsApp: 03001757037</p><div class="fbr-badge">🟢 FBR IRIS Authorized</div></div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">➕ Add New Client</h2>
+    <div class="form-grid">
+      <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" id="m_name" placeholder="Full Name"></div>
+      <div class="form-group"><label>CNIC <span class="req">*</span></label><input type="text" id="m_cnic" placeholder="XXXXX-XXXXXXX-X" maxlength="15"></div>
+      <div class="form-group"><label>Mobile <span class="req">*</span></label><input type="tel" id="m_mobile" placeholder="03XX-XXXXXXX"></div>
+      <div class="form-group"><label>Email <span class="req">*</span></label><input type="email" id="m_email" placeholder="email@example.com"></div>
+      <div class="form-group"><label>Filing Status</label><select id="m_status"><option value="Pending">Pending</option><option value="Review">In Review</option><option value="Filed">Filed ✅</option></select></div>
+      <div class="form-group"><label>Service</label><select id="m_service"><option>Income Tax Return</option><option>NTN Registration</option><option>Business Tax Return</option><option>Wealth Statement</option><option>Non-Resident Filing</option><option>Other</option></select></div>
+      <div class="form-group"><label>Tax Year</label><select id="m_year"><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select></div>
+      <div class="form-group"><label>City</label><input type="text" id="m_city" placeholder="City"></div>
+    </div>
+    <button class="form-submit" onclick="saveModalClient()" style="margin-top:20px;">💾 Save Client</button>
+  </div>
+</div>
+
+<script>
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  window.addEventListener('scroll', () => {
+    const sections = ['home','services','process','testimonials','register','clients','contact'];
+    let current = 'home';
+    sections.forEach(id => { const el = document.getElementById(id); if (el && window.scrollY >= el.offsetTop - 100) current = id; });
+    document.querySelectorAll('.nav-links a').forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    document.querySelectorAll('.faq-item.open').forEach(i => { if (i !== item) i.classList.remove('open'); });
+    item.classList.toggle('open');
+  }
+
+  document.getElementById('f_cnic').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g, '');
+    if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5);
+    if (v.length > 13) v = v.slice(0,13) + '-' + v.slice(13);
+    this.value = v.slice(0,15);
+  });
+
+  let clients = JSON.parse(localStorage.getItem('arClients') || '[]');
+  let editIndex = -1;
+
+  function saveClients() { localStorage.setItem('arClients', JSON.stringify(clients)); renderTable(); updateCount(); }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function saveClient(e) {
+    e.preventDefault();
+    const client = {
+      id: Date.now(), name: document.getElementById('f_name').value.trim(), father: document.getElementById('f_father').value.trim(),
+      cnic: document.getElementById('f_cnic').value.trim(), mobile: document.getElementById('f_mobile').value.trim(),
+      email: document.getElementById('f_email').value.trim(), status: document.getElementById('f_status').value,
+      service: document.getElementById('f_service').value, year: document.getElementById('f_year').value,
+      income: document.getElementById('f_income').value, city: document.getElementById('f_city').value.trim(),
+      notes: document.getElementById('f_notes').value.trim(), filingStatus: 'Pending',
+      date: new Date().toLocaleDateString('en-PK')
+    };
+    clients.unshift(client); saveClients();
+    document.getElementById('clientForm').reset();
+    document.getElementById('formSuccess').style.display = 'block';
+    showToast('✅ Client saved successfully!');
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 6000);
+    window.location.href = '#clients';
+  }
+
+  function renderTable(data) {
+    const tbody = document.getElementById('clientTableBody');
+    const list = data || clients;
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="10" class="no-data">📂 No clients yet. Submit the form above to add clients.</td></tr>'; return; }
+    tbody.innerHTML = list.map((c, i) => {
+      const idx = clients.indexOf(c);
+      const sc = c.filingStatus === 'Filed' ? 'status-filed' : c.filingStatus === 'Review' ? 'status-review' : 'status-pending';
+      return `<tr>
+        <td>${i+1}</td>
+        <td><strong style="color:#fff">${c.name}</strong>${c.father ? '<br><small style="color:#7a9ec0">S/O '+c.father+'</small>' : ''}</td>
+        <td><code style="color:#93c5fd;font-size:0.82rem">${c.cnic}</code></td>
+        <td>${c.mobile}</td><td style="font-size:0.82rem">${c.email}</td>
+        <td><span class="status-badge ${sc}">${c.filingStatus}</span></td>
+        <td style="font-size:0.82rem">${c.service}</td><td>${c.year}</td>
+        <td style="font-size:0.8rem;color:#7a9ec0">${c.date}</td>
+        <td><button class="btn-sm btn-edit" onclick="editClient(${idx})">✏️ Edit</button><button class="btn-sm btn-delete" onclick="deleteClient(${idx})">🗑️</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function updateCount() { document.getElementById('clientCount').textContent = clients.length + ' Client' + (clients.length !== 1 ? 's' : ''); }
+  function filterClients() { const q = document.getElementById('searchBox').value.toLowerCase(); if (!q) { renderTable(); return; } renderTable(clients.filter(c => c.name.toLowerCase().includes(q) || c.cnic.includes(q) || c.mobile.includes(q) || c.email.toLowerCase().includes(q))); }
+  function deleteClient(idx) { if (confirm('Delete this client record?')) { clients.splice(idx, 1); saveClients(); showToast('🗑️ Client deleted.'); } }
+
+  function editClient(idx) {
+    editIndex = idx; const c = clients[idx];
+    document.getElementById('m_name').value = c.name; document.getElementById('m_cnic').value = c.cnic;
+    document.getElementById('m_mobile').value = c.mobile; document.getElementById('m_email').value = c.email;
+    document.getElementById('m_status').value = c.filingStatus; document.getElementById('m_service').value = c.service;
+    document.getElementById('m_year').value = c.year; document.getElementById('m_city').value = c.city || '';
+    document.getElementById('modalTitle').textContent = '✏️ Edit Client';
+    document.getElementById('clientModal').classList.add('open');
+  }
+
+  function openAddModal() {
+    editIndex = -1;
+    ['m_name','m_cnic','m_mobile','m_email','m_city'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('m_status').value = 'Pending';
+    document.getElementById('modalTitle').textContent = '➕ Add New Client';
+    document.getElementById('clientModal').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('clientModal').classList.remove('open'); }
+
+  function saveModalClient() {
+    const name = document.getElementById('m_name').value.trim(), cnic = document.getElementById('m_cnic').value.trim(),
+          mobile = document.getElementById('m_mobile').value.trim(), email = document.getElementById('m_email').value.trim();
+    if (!name || !cnic || !mobile || !email) { alert('Please fill all required fields.'); return; }
+    const data = {
+      id: editIndex >= 0 ? clients[editIndex].id : Date.now(), name, cnic, mobile, email,
+      filingStatus: document.getElementById('m_status').value, service: document.getElementById('m_service').value,
+      year: document.getElementById('m_year').value, city: document.getElementById('m_city').value.trim(),
+      date: editIndex >= 0 ? clients[editIndex].date : new Date().toLocaleDateString('en-PK'),
+      father: editIndex >= 0 ? (clients[editIndex].father || '') : '',
+      notes: editIndex >= 0 ? (clients[editIndex].notes || '') : ''
+    };
+    if (editIndex >= 0) clients[editIndex] = data; else clients.unshift(data);
+    saveClients(); closeModal();
+    showToast(editIndex >= 0 ? '✅ Client updated!' : '✅ Client added!');
+  }
+
+  function exportCSV() {
+    if (!clients.length) { alert('No client data to export.'); return; }
+    const headers = ['#','Name','Father','CNIC','Mobile','Email','Status','Service','Year','City','Date'];
+    const rows = clients.map((c,i) => [i+1, c.name, c.father||'', c.cnic, c.mobile, c.email, c.filingStatus, c.service, c.year, c.city||'', c.date]);
+    const csv = [headers, ...rows].map(r => r.map(v => '"'+(v||'').toString().replace(/"/g,'""')+'"').join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'ali_raza_clients_' + Date.now() + '.csv'; a.click(); URL.revokeObjectURL(url);
+    showToast('📥 CSV exported!');
+  }
+
+  renderTable(); updateCount();
+  document.getElementById('clientModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
+</body>
+</html>
